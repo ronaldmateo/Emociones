@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emociones de Ronald</title>
+    <style>
+        /* =========================================
+           DISEÑO Y ESTÉTICA (OSCURO/NEÓN AZUL)
+           ========================================= */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            background-color: #050914; 
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            /* Fondo base */
+            background-image: radial-gradient(circle at center, #0a1128 0%, #02040a 100%);
+            transition: background-image 0.5s ease;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 750px;
+            padding: 30px;
+            background: rgba(10, 15, 30, 0.8);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 195, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 150, 255, 0.2), inset 0 0 15px rgba(0, 195, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 1.2rem; line-height: 1.6; color: #b0d4ff; text-shadow: 0 0 10px rgba(0, 195, 255, 0.5);
+            margin-bottom: 25px; min-height: 80px; 
+        }
+
+        .highlight { color: #00c3ff; font-weight: bold; }
+
+        .media-box {
+            position: relative; width: 350px; height: 350px; margin: 0 auto 25px auto;
+            border-radius: 15px; overflow: hidden; background-color: #000;
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.4); border: 2px solid #00c3ff;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .media-box img, .media-box video {
+            width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;
+        }
+
+        #videoGeddan { display: none; }
+
+        .buttons-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 10px; }
+
+        button {
+            padding: 12px 20px; font-size: 1rem; background: rgba(0, 30, 60, 0.6);
+            border: 1px solid #00c3ff; color: #fff; border-radius: 8px; cursor: pointer;
+            transition: all 0.3s ease; box-shadow: 0 0 10px rgba(0, 195, 255, 0.2);
+            text-transform: uppercase; font-weight: bold; letter-spacing: 1px;
+        }
+
+        button:hover:not(:disabled) { background: rgba(0, 60, 120, 0.9); box-shadow: 0 0 20px rgba(0, 195, 255, 0.7); transform: translateY(-3px); }
+        button:disabled { opacity: 0.4; cursor: not-allowed; border-color: #444; box-shadow: none; transform: none; }
+
+        .btn-geddan { border-color: #ff00ff; color: #ffd1ff; box-shadow: 0 0 10px rgba(255, 0, 255, 0.3); }
+        .btn-geddan:hover:not(:disabled) { background: rgba(60, 0, 60, 0.9); box-shadow: 0 0 20px rgba(255, 0, 255, 0.8); }
+
+        /* =========================================
+           EFECTOS MODO FIESTA (GEDDAN)
+           ========================================= */
+        @keyframes strobeBackground {
+            0%   { background-image: radial-gradient(circle at center, #ff0055 0%, #330011 100%); }
+            20%  { background-image: radial-gradient(circle at center, #00ff00 0%, #003300 100%); }
+            40%  { background-image: radial-gradient(circle at center, #00e5ff 0%, #001133 100%); }
+            60%  { background-image: radial-gradient(circle at center, #ffff00 0%, #333300 100%); }
+            80%  { background-image: radial-gradient(circle at center, #ff00ff 0%, #330033 100%); }
+            100% { background-image: radial-gradient(circle at center, #ff0055 0%, #330011 100%); }
+        }
+
+        @keyframes strobeBox {
+            0%   { box-shadow: 0 0 60px #ff0055; border-color: #ff0055; }
+            20%  { box-shadow: 0 0 60px #00ff00; border-color: #00ff00; }
+            40%  { box-shadow: 0 0 60px #00e5ff; border-color: #00e5ff; }
+            60%  { box-shadow: 0 0 60px #ffff00; border-color: #ffff00; }
+            80%  { box-shadow: 0 0 60px #ff00ff; border-color: #ff00ff; }
+            100% { box-shadow: 0 0 60px #ff0055; border-color: #ff0055; }
+        }
+
+        /* Clases que se activan con Javascript */
+        .party-mode { animation: strobeBackground 0.4s infinite; }
+        .party-box { animation: strobeBox 0.4s infinite !important; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="promptText">
+            Hola soy Ronald, ¿Quieres ver mis emociones?<br>
+            Presiona si quieres verme <span class="highlight">sonriendo</span>, <span class="highlight">triste</span>, <span class="highlight">enojado</span> o <span class="highlight">confundido</span>.<br>
+            Si quieres una sorpresa presiona "<span style="color:#ff00ff; font-weight:bold;">GEDDAN</span>".
+        </h1>
+
+        <div class="media-box" id="mediaBox">
+            <img id="avatarImage" src="1 NEUTRAL.jpg" alt="Ronald" onerror="mostrarError()">
+            <video id="videoGeddan" src="GEDDAN video .mp4" controls="false" onerror="mostrarError()"></video>
+        </div>
+
+        <div class="buttons-grid" id="buttonContainer">
+            <button onclick="ejecutarEmocion('sonriendo')">Sonriendo</button>
+            <button onclick="ejecutarEmocion('triste')">Triste</button>
+            <button onclick="ejecutarEmocion('enojado')">Enojado</button>
+            <button onclick="ejecutarEmocion('confundido')">Confundido</button>
+            <button class="btn-geddan" onclick="ejecutarVideo()">Geddan</button>
+        </div>
+    </div>
+
+    <script>
+        const promptText = document.getElementById('promptText');
+        const avatarImage = document.getElementById('avatarImage');
+        const videoGeddan = document.getElementById('videoGeddan');
+        const mediaBox = document.getElementById('mediaBox');
+        const botones = document.querySelectorAll('button');
+
+        const textoOriginal = promptText.innerHTML;
+        let animacionEnCurso = false;
+
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+        // Secuencias de imágenes EXACTAMENTE como se llaman tus archivos
+        const emociones = {
+            "sonriendo": [
+                { src: "2 MEDIO SONRIENDO.jpg", time: 400 },
+                { src: "3 SONRIENDO.jpg", time: 400 },
+                { src: "4 SONRIENDO FINAL.jpg", time: 3000 }, 
+                { src: "3 SONRIENDO.jpg", time: 400 },
+                { src: "2 MEDIO SONRIENDO.jpg", time: 400 },
+                { src: "1 NEUTRAL.jpg", time: 0 }
+            ],
+            "triste": [
+                { src: "5(2.1) MEDIO TRISTE.jpg", time: 400 },
+                { src: "6(3.1) TRISTE.jpg", time: 400 },
+                { src: "7(4.1) MAS TRISTE.jpg", time: 400 },
+                { src: "8(5) TRISTE FINAL.jpg", time: 3000 }, 
+                { src: "7(4.1) MAS TRISTE.jpg", time: 400 },
+                { src: "6(3.1) TRISTE.jpg", time: 400 },
+                { src: "5(2.1) MEDIO TRISTE.jpg", time: 400 },
+                { src: "1 NEUTRAL.jpg", time: 0 }
+            ],
+            "enojado": [
+                { src: "9(2.2) MEDIO ENOJADO.jpg", time: 400 },
+                { src: "10(3.2) ENOJADO.jpg", time: 400 },
+                { src: "11(4.2) MAS ENOJADO.jpg", time: 400 },
+                { src: "12(5.1) ENOJADO FINAL.jpg", time: 3000 }, 
+                { src: "11(4.2) MAS ENOJADO.jpg", time: 400 },
+                { src: "10(3.2) ENOJADO.jpg", time: 400 },
+                { src: "9(2.2) MEDIO ENOJADO.jpg", time: 400 },
+                { src: "1 NEUTRAL.jpg", time: 0 }
+            ],
+            "confundido": [
+                { src: "15(2.3) MEDIO CONFUNDIDO.jpg", time: 400 },
+                { src: "16(3.3) CONFUNDIDO.jpg", time: 400 },
+                { src: "17(3.4) CONFUNDIDO FINAL.jpg", time: 3000 }, 
+                { src: "16(3.3) CONFUNDIDO.jpg", time: 400 },
+                { src: "15(2.3) MEDIO CONFUNDIDO.jpg", time: 400 },
+                { src: "1 NEUTRAL.jpg", time: 0 }
+            ]
+        };
+
+        // Función que avisa si la imagen no existe
+        function mostrarError() {
+            promptText.innerHTML = `<span style="color:#ff0055; font-size:1.3rem;">⚠️ ERROR ⚠️<br>No se encuentra la imagen o el video.</span>`;
+            botones.forEach(btn => btn.disabled = false); 
+            animacionEnCurso = false;
+            
+            // Si hay error, apagar el modo fiesta por seguridad
+            document.body.classList.remove('party-mode');
+            mediaBox.classList.remove('party-box');
+        }
+
+        async function ejecutarEmocion(emocion) {
+            if(animacionEnCurso) return;
+            animacionEnCurso = true;
+            bloquearInterfaz(`Mostrando emoción: <span class="highlight">${emocion.toUpperCase()}</span>`);
+            
+            const secuencia = emociones[emocion];
+
+            for (let i = 0; i < secuencia.length; i++) {
+                if(!animacionEnCurso) break; 
+                avatarImage.src = secuencia[i].src;
+                await sleep(secuencia[i].time); 
+            }
+
+            if(animacionEnCurso) desbloquearInterfaz();
+        }
+
+        function ejecutarVideo() {
+            if(animacionEnCurso) return;
+            animacionEnCurso = true;
+            bloquearInterfaz(`Reproduciendo: <span style="color:#ff00ff; font-weight:bold;">MODO GEDDAN</span>`);
+            
+            avatarImage.style.display = "none";
+            videoGeddan.style.display = "block";
+            
+            // 🕺 ¡ACTIVAR EL MODO FIESTA! 🕺
+            document.body.classList.add('party-mode');
+            mediaBox.classList.add('party-box');
+
+            videoGeddan.play().catch(e => mostrarError());
+
+            // Cuando el video acaba...
+            videoGeddan.onended = () => {
+                videoGeddan.style.display = "none";
+                avatarImage.src = "1 NEUTRAL.jpg";
+                avatarImage.style.display = "block";
+                
+                // 🛑 APAGAR EL MODO FIESTA 🛑
+                document.body.classList.remove('party-mode');
+                mediaBox.classList.remove('party-box');
+                
+                desbloquearInterfaz();
+            };
+        }
+
+        function bloquearInterfaz(mensaje) {
+            botones.forEach(btn => btn.disabled = true);
+            promptText.innerHTML = mensaje;
+        }
+
+        function desbloquearInterfaz() {
+            animacionEnCurso = false;
+            botones.forEach(btn => btn.disabled = false);
+            promptText.innerHTML = textoOriginal;
+        }
+    </script>
+</body>
+</html>
